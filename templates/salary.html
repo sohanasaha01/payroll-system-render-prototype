@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid-two"><div class="panel"><h3>Configure salary structure</h3><p class="muted">Values are monthly INR amounts unless stated otherwise.</p><form method="post" class="form-grid">
+<div class="span-two"><label>Employee</label><select name="employee_id" required>{% for e in employees %}<option value="{{ e.id }}">{{ e.employee_code }} — {{ e.name }}</option>{% endfor %}</select></div>
+<div><label>Effective from</label><input type="date" name="effective_date" required></div><div><label>Basic salary (₹)</label><input type="number" step=".01" min="0" name="basic" required></div>
+<div><label>HRA (₹)</label><input type="number" step=".01" min="0" name="hra" value="0"></div><div><label>Other allowances (₹)</label><input type="number" step=".01" min="0" name="allowances" value="0"></div>
+<div><label>Bonus (₹)</label><input type="number" step=".01" min="0" name="bonus" value="0"></div><div><label>Overtime rate (₹/hour)</label><input type="number" step=".01" min="0" name="overtime_rate" value="0"></div>
+<div><label>PF rate (%)</label><input type="number" step=".01" min="0" max="100" name="pf_rate" value="12"></div><div><label>TDS rate (%)</label><input type="number" step=".01" min="0" max="100" name="tds_rate" value="5"></div>
+<div class="span-two"><button class="btn primary">Save salary structure</button></div></form><p class="note">PF and TDS percentages are configurable prototype inputs, not statutory tax calculations.</p></div>
+<div class="panel"><h3>Salary structures</h3><p class="muted">Saved compensation records.</p><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>BASIC</th><th>EFFECTIVE</th></tr></thead><tbody>{% for s in salaries %}<tr><td>{{ s.name }}<small class="block muted">{{ s.employee_code }}</small></td><td>₹{{ '%.0f'|format(s.basic) }}</td><td>{{ s.effective_date }}</td></tr>{% endfor %}</tbody></table></div></div></div>{% endblock %}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title or "PayrollPro" }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+{% if current_user %}
+<div class="layout"><aside class="sidebar"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brandmark">P</span><span>Payroll<span class="brand-light">Pro</span><small>PAYROLL MANAGEMENT</small></span></a>
+<div class="nav-label">WORKSPACE</div>
+<a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint=='dashboard' else '' }}">▦ Dashboard</a>
+{% if current_user.role=='HR_Admin' %}
+<a href="{{ url_for('employees') }}">♙ Employees</a><a href="{{ url_for('salary') }}">₹ Salary Structure</a><a href="{{ url_for('attendance') }}">◷ Attendance & Overtime</a><a href="{{ url_for('payroll') }}">▤ Payroll Processing</a>
+{% endif %}
+{% if current_user.role in ['HR_Admin','Approver'] %}
+<a href="{{ url_for('reports') }}">▥ Reports</a><a href="{{ url_for('audit_view') }}">◉ Audit Logs</a>
+{% endif %}
+<a href="{{ url_for('payslips') }}">▧ Payslips</a>
+<div class="sidebar-bottom"><div class="avatar">{{ current_user.name[:1] }}</div><div class="user-meta"><b>{{ current_user.name }}</b><small>{{ current_user.role }}</small></div><a class="logout" href="{{ url_for('logout') }}">↪</a></div>
+</aside><main class="main"><header class="topbar"><div><span class="eyebrow">PAYROLL MANAGEMENT</span><h2>{{ title or "Dashboard" }}</h2></div><div class="top-user"><span class="status-dot"></span>{{ current_user.name }}</div></header>
+{% else %}<main class="auth-shell">{% endif %}
+<section class="content">
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</section>
+{% if current_user %}</main></div>{% else %}</main>{% endif %}
+</body></html>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid-two"><div class="panel"><h3>Record attendance</h3><p class="muted">One entry per employee per date.</p><form method="post" class="form-grid">
+<div class="span-two"><label>Employee</label><select name="employee_id" required>{% for e in employees %}<option value="{{ e.id }}">{{ e.employee_code }} — {{ e.name }}</option>{% endfor %}</select></div>
+<div><label>Date</label><input type="date" name="work_date" required></div><div><label>Status</label><select name="status"><option>Present</option><option>Paid Leave</option><option>Half-Day</option><option>Absent</option></select></div>
+<div class="span-two"><label>Overtime hours</label><input type="number" step=".25" min="0" max="24" name="overtime_hours" value="0"></div>
+<div class="span-two"><button class="btn primary">Save attendance</button></div></form></div>
+<div class="panel"><h3>Recent attendance</h3><p class="muted">Latest 100 attendance records.</p><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>DATE</th><th>STATUS</th><th>OT</th></tr></thead><tbody>{% for a in records %}<tr><td>{{ a.name }}<small class="block muted">{{ a.employee_code }}</small></td><td>{{ a.work_date }}</td><td>{{ a.status }}</td><td>{{ '%.2f'|format(a.overtime_hours) }}h</td></tr>{% endfor %}</tbody></table></div></div></div>{% endblock %}

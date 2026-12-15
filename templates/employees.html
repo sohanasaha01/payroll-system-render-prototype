@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid-two"><div class="panel"><h3>Add employee</h3><p class="muted">Create a profile and employee self-service account.</p><form method="post" class="form-grid">
+<div><label>Employee ID</label><input name="employee_code" placeholder="EMP002" required></div><div><label>Full name</label><input name="name" required></div>
+<div><label>Email</label><input type="email" name="email" required></div><div><label>Department</label><input name="department" required></div>
+<div><label>Designation</label><input name="designation" required></div><div><label>Joining date</label><input type="date" name="joining_date" required></div>
+<div><label>Status</label><select name="status"><option>Active</option><option>Inactive</option></select></div><div class="span-two"><button class="btn primary">Save employee</button></div></form></div>
+<div class="panel"><h3>Employee directory</h3><p class="muted">Current employee records and latest base salary.</p><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>STATUS</th></tr></thead><tbody>{% for e in employees %}<tr><td><b>{{ e.name }}</b><small class="block muted">{{ e.employee_code }}</small></td><td>{{ e.department }}</td><td><span class="pill {{ 'green' if e.status=='Active' else 'gray' }}">{{ e.status }}</span></td></tr>{% endfor %}</tbody></table></div></div></div>{% endblock %}

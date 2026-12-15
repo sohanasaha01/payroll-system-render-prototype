@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="login-wrap"><div class="login-brand"><span class="brandmark big">P</span><h1>Payroll<span class="brand-light">Pro</span></h1><p>Payroll and salary processing, made clear.</p></div>
+<div class="panel login-panel"><span class="eyebrow">WELCOME BACK</span><h2>Sign in to your account</h2><p class="muted">Enter your credentials to continue.</p>
+<form method="post"><label>Email address</label><input type="email" name="email" placeholder="name@company.com" required><label>Password</label><input type="password" name="password" placeholder="Enter your password" required><button class="btn primary full">Sign in</button></form>
+<a class="small-link" href="{{ url_for('forgot') }}">Forgot your password?</a>
+<div class="demo-box"><b>Demo accounts</b><div>HR Admin: admin@payroll.demo / Admin@123</div><div>Approver: approver@payroll.demo / Approve@123</div><div>Employee: employee@payroll.demo / Employee@123</div></div></div></div>{% endblock %}
