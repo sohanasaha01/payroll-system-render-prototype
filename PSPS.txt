@@ -3,5 +3,5 @@ Project Name: Payroll Salary Processing System
 GitHub Repository Link:
 https://github.com/sohanasaha01/payroll-system-render-prototype
 
-Live Render Deployment Link:
-To be added after Render deployment.
+Live Deployment Link:
+https://payroll-system-prototype.onrender.com
